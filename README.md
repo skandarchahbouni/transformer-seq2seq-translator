@@ -8,7 +8,7 @@ Two **character-level** tokenizers: `EnglishTokenizer` (source language) and `Ar
 
 Both have the same API:
 
-- `encode(text, add_bos=False, add_eos=False)`: text → list of ids. Characters not in the vocabulary become the unknown token.
+- `encode(text)`: text → list of ids. Characters not in the vocabulary become the unknown token. BOS/EOS are not added here.
 - `decode(ids, skip_special=True)`: ids → text. PAD, BOS and EOS are dropped unless `skip_special=False`.
 - `pad_id`, `bos_id`, `eos_id`, `vocab_size`.
 
@@ -22,7 +22,7 @@ Both have the same API:
 ## Special tokens
 
 - `#` **PAD**: fills shorter sentences in a batch.
-- `<` **BOS** and `>` **EOS**: optional for the source (the encoder reads the whole sentence at once), but required for the target: the autoregressive decoder starts generating with BOS and stops when it produces EOS.
+- `<` **BOS** and `>` **EOS**: added by the PyTorch Dataset, not by the tokenizer. Optional for the source (the encoder reads the whole sentence at once), but required for the target: the autoregressive decoder starts generating with BOS and stops when it produces EOS.
 
 ## Run
 
